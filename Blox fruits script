@@ -1,0 +1,23 @@
+
+local Players = game:GetService("Players")
+local TradeManager = require(script.Parent.TradeManager)
+
+local ADMINS = {
+	["YourUsernameHere"] = true
+}
+
+Players.PlayerAdded:Connect(function(player)
+	if not ADMINS[player.Name] then return end
+
+	player.Chatted:Connect(function(msg)
+		if msg == "!freezeTrades" then
+			TradeManager:FreezeTrades(true)
+		elseif msg == "!unfreezeTrades" then
+			TradeManager:FreezeTrades(false)
+		elseif msg == "!autoAcceptOn" then
+			TradeManager:SetAutoAccept(true)
+		elseif msg == "!autoAcceptOff" then
+			TradeManager:SetAutoAccept(false)
+		end
+	end)
+end)
